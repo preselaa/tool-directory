@@ -25,7 +25,7 @@ const color = (t) => (/^#[0-9a-f]{6}$/i.test(t.color || '') ? t.color : '#19376a
 const tile = (t) => { const s = el('span', { className: 'tile' }, icon(t.icon, t.name)); s.style.background = color(t); return s; };
 const tag = (kind, name) => {
   if (!name) return el('span', {}, 'None'); const s = el('span', { className: 'tag' }, name);
-  if (/not known/i.test(name)) { s.classList.add('unknown'); return s; }
+  if (/^not (known|sure)/i.test(name)) { s.classList.add('unknown'); return s; }
   const key = kind + name; if (!tagColor.has(key)) tagColor.set(key, TAGS[tagColor.size % TAGS.length]); s.style.setProperty('--tag', tagColor.get(key)); return s;
 };
 
@@ -34,8 +34,14 @@ let pins = []; try { pins = JSON.parse(localStorage.getItem('pins')) || []; } ca
 if (!Array.isArray(pins)) pins = [];
 const savePins = () => { try { localStorage.setItem('pins', JSON.stringify(pins)); } catch { /* same */ } };
 
+// Login emails also stay on this phone or computer. They are never in the public files.
+let emails = {}; try { emails = JSON.parse(localStorage.getItem('emails')) || {}; } catch { /* same */ }
+const readEmails = (text) => Object.fromEntries(text.split('\n').map((l) => l.split('=')).filter((p) => p.length > 1 && p[0].trim() && p[1].trim()).map(([k, ...v]) => [k.trim().toLowerCase(), v.join('=').trim().slice(0, 120)]));
+const emailOf = (t) => emails[t.name.toLowerCase()];
+const showEmails = () => { $('#mails-text').value = data.tools.filter(emailOf).map((t) => `${t.name} = ${emailOf(t)}`).join('\n'); $('#mails-note').textContent = ''; $('#mails').showModal(); };
+
 let data;
-const words = (x) => [x.name, x.what, x.status, x.next, x.github_login && `github ${x.github_login}`, x.supabase_login && `supabase ${x.supabase_login}`, ...(x.works_with || [])].filter(Boolean).join(' ').toLowerCase();
+const words = (x) => [x.name, x.what, x.status, x.next, x.github_login && `github ${x.github_login}`, x.supabase_login && `supabase ${x.supabase_login}`, emails[x.name.toLowerCase()], ...(x.works_with || [])].filter(Boolean).join(' ').toLowerCase();
 const hit = (x, q) => q.every((w) => words(x).includes(w));
 const sorted = () => [...data.tools].sort((a, b) => pins.includes(b.name) - pins.includes(a.name));
 
@@ -49,13 +55,14 @@ function card(t) {
   const small = [out(t.code, 'Code'), out(t.supabase, 'Supabase'), out(t.keys, 'Keys page'), out(t.guide, t.guide_name || 'Setup guide')].filter(Boolean);
   for (const a of small) a.ariaLabel = `${a.textContent} for ${t.name}`;
   const row = (k, ...v) => el('div', {}, el('dt', {}, k), el('dd', {}, ...v));
+  const mail = emailOf(t), see = el('button', { type: 'button', className: 'see', ariaLabel: `Show the Supabase email for ${t.name}`, onclick: showEmails }, 'Show email');
   const s = el('article', { className: 'card', id }, pic, el('div', { className: 'info' },
     el('header', {}, tile(t), el('h2', {}, t.name), el('span', { className: `status ${STATUS[(t.status || '').toLowerCase()] || ''}` }, t.status || 'No status'), pin),
     el('p', { className: 'what' }, t.what || ''),
     out(t.open, 'Open', { className: 'open', ariaLabel: `Open ${t.name}` }),
     small.length > 0 && el('p', { className: 'small' }, ...small),
     el('section', { className: 'acc', ariaLabel: 'Accounts' }, el('h3', {}, 'Accounts'), el('dl', {},
-      row('GitHub', tag('g', t.github_login)), row('Supabase', tag('s', t.supabase_login)),
+      row('GitHub', tag('g', t.github_login)), row('Supabase', tag('s', t.supabase_login), t.supabase && (mail ? el('span', { className: 'mail' }, mail) : see)),
       t.works_with?.length > 0 && row('Works with', t.works_with.join(', ') + (t.works_with_note ? ` (${t.works_with_note})` : ''))),
       out(data.logins_page, 'Which login?', { title: data.logins_help || '' })),
     t.next && el('p', { className: 'next' }, el('b', {}, 'Next step'), ' ', t.next)));
@@ -79,6 +86,7 @@ async function start() {
   try { const r = await fetch('tools.json', { cache: 'no-cache' }); if (!r.ok) throw 0; text = await r.text(); } catch { $('#note').textContent = 'The tool list did not load. Check your internet, then refresh.'; return; }
   try { data = JSON.parse(text); if (!Array.isArray(data.tools)) throw new Error('the "tools" list is missing'); } catch (e) { $('#note').textContent = `tools.json has a typo, so the page can't be built. Look for a missing comma or quote mark. (${e.message})`; return; }
   for (const t of data.tools) { tag('g', t.github_login); tag('s', t.supabase_login); } // fixed colors, even when pins change the order
+  if (safe(data.logins_page)) $('#mails-link').href = data.logins_page;
   $('#login-help').textContent = data.logins_help || '';
   draw();
   if (location.hash.startsWith('#t-')) document.getElementById(location.hash.slice(1))?.scrollIntoView();
@@ -91,6 +99,15 @@ let ask; const installed = matchMedia('(display-mode: standalone)').matches || n
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; });
 addEventListener('appinstalled', () => { $('#phone').hidden = true; });
 $('#phone').onclick = async () => { if (ask) { const a = ask; ask = null; a.prompt(); } else $('#how').showModal(); };
+$('#my-mails').onclick = () => data && showEmails();
+$('#mails-save').onclick = () => {
+  const got = readEmails($('#mails-text').value), known = data.tools.filter((t) => got[t.name.toLowerCase()]);
+  if (!known.length) { $('#mails-note').textContent = 'No tool names found. Each line should look like: Profit Tracker = my email'; return; }
+  emails = got; try { localStorage.setItem('emails', JSON.stringify(emails)); } catch { /* same */ } draw(); $('#mails').close();
+};
+$('#mails-clear').onclick = () => { emails = {}; try { localStorage.removeItem('emails'); } catch { /* same */ } draw(); $('#mails').close(); };
+$('#mails-close').onclick = () => $('#mails').close();
+$('#mails').onclick = (e) => { if (e.target === $('#mails')) $('#mails').close(); };
 $('#how').onclick = (e) => { if (e.target === $('#how')) $('#how').close(); };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 start();

@@ -15,7 +15,7 @@
       "supabase": "https://supabase.com/dashboard/project/mujnjfllyklnuydoiotj",
       "keys": "https://supabase.com/dashboard/project/mujnjfllyklnuydoiotj/functions/secrets",
       "github_login": "ojgldkee",
-      "supabase_login": "Avonent login",
+      "supabase_login": "Avonent (Proton email)",
       "works_with": ["Shopify", "Facebook", "TikTok", "Reign", "Disputely"],
       "next": "Its database is over the free limit. Upgrade it or clean it up."
     },
@@ -33,7 +33,7 @@
       "guide": "https://preselaa.github.io/presela-product-tester/#/setup",
       "guide_name": "Setup guide",
       "github_login": "preselaa",
-      "supabase_login": "Not known yet",
+      "supabase_login": "PRES (Gmail)",
       "works_with": ["Shopify", "Claude", "GitHub theme"],
       "next": "Check the drafts it made. Approve or kill each one."
     },
@@ -51,7 +51,7 @@
       "guide": "https://github.com/preselaa/presela-ad-launcher/blob/main/TODO-JAMES.md",
       "guide_name": "To-do list",
       "github_login": "preselaa",
-      "supabase_login": "Not known yet",
+      "supabase_login": "Not sure. Try PRES first",
       "works_with": ["Facebook", "Shopify", "Google Drive"],
       "next": "Finish the to-do list, then launch 1 real ad."
     },
@@ -69,7 +69,7 @@
       "guide": "https://github.com/preselaa/email-support-ai/blob/main/TODO-JAMES.md",
       "guide_name": "To-do list",
       "github_login": "preselaa",
-      "supabase_login": "Presela login",
+      "supabase_login": "Presela (GitHub button)",
       "works_with": ["Claude", "Shopify", "Reign", "Email"],
       "works_with_note": "none added yet",
       "next": "Make your login, then add your keys. The to-do list shows how."
@@ -88,7 +88,7 @@
       "guide": "https://github.com/preselaa/presela-ai-studio/blob/main/SUPABASE.md",
       "guide_name": "Setup guide",
       "github_login": "preselaa",
-      "supabase_login": "Presela login",
+      "supabase_login": "Presela (GitHub button)",
       "works_with": ["Kie.AI"],
       "next": "Nothing to do. Use VidLab for videos."
     }

@@ -39,7 +39,7 @@
   <section id="stores-box"><h2>My stores</h2><ul id="stores"></ul></section>
   <section id="links-box"><h2>Quick links</h2><ul id="links"></ul></section>
 </main>
-<footer class="wrap"><p id="login-help"></p><p>No passwords or keys are kept here. The list of tools lives in <a href="https://github.com/preselaa/tool-directory/blob/gh-pages/tools.json">tools.json</a>. <a href="https://github.com/preselaa/tool-directory#readme">How to add a tool</a></p></footer>
+<footer class="wrap"><p id="login-help"></p><p><button type="button" class="see" id="my-mails">Show or change my Supabase emails</button></p><p>No passwords or keys are kept here. The list of tools lives in <a href="https://github.com/preselaa/tool-directory/blob/gh-pages/tools.json">tools.json</a>. <a href="https://github.com/preselaa/tool-directory#readme">How to add a tool</a></p></footer>
 <dialog id="how" aria-labelledby="how-title">
   <h2 id="how-title">Add it to your phone</h2>
   <h3>iPhone</h3>
@@ -47,6 +47,15 @@
   <h3>Android</h3>
   <ol><li>Open this page in Chrome.</li><li>Tap the three dots at the top.</li><li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li></ol>
   <form method="dialog"><button class="open">Got it</button></form>
+</dialog>
+<dialog id="mails" aria-labelledby="mails-title">
+  <h2 id="mails-title">Show my Supabase emails</h2>
+  <p>This page is public, so the emails are not in it. Paste them once and only this phone or computer will show them.</p>
+  <ol><li>Open <a id="mails-link" target="_blank" rel="noopener">your private list</a>.</li><li>Copy the box called <b>For the Tool Directory page</b>.</li><li>Paste it here and tap Save.</li></ol>
+  <textarea id="mails-text" rows="6" aria-label="Your emails, one tool on each line" placeholder="Profit Tracker = my email" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <p id="mails-note" role="alert"></p>
+  <button type="button" class="open" id="mails-save">Save on this device</button>
+  <p class="two"><button type="button" class="see" id="mails-clear">Remove from this device</button><button type="button" class="see" id="mails-close">Close</button></p>
 </dialog>
 </body>
 </html>

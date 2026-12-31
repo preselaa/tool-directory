@@ -23,7 +23,7 @@ One page with every tool I've made, and which accounts each one uses.
       "guide": "https://github.com/preselaa/my-new-tool/blob/main/TODO.md",
       "guide_name": "To-do list",
       "github_login": "preselaa",
-      "supabase_login": "Presela login",
+      "supabase_login": "Presela (GitHub button)",
       "works_with": ["Shopify", "Claude"],
       "next": "One line on what to do next."
     }
@@ -49,6 +49,10 @@ If you leave out a comma or a quote mark, the page tells you that tools.json has
 
 To change a tool, edit its lines. To remove one, delete its whole block. Stores and quick links are at the bottom of the same file.
 
+## See your Supabase emails on the cards
+
+Tap **Show email** on any card. Copy the box from `ACCOUNTS.md` in the private repo, paste it, and tap Save. Do it once on each phone or computer. Nobody else can see them.
+
 ## Keep it safe
 
 This repo and the page are public. Anyone can read them, old versions too.
@@ -59,4 +63,4 @@ This repo and the page are public. Anyone can read them, old versions too.
 
 ## How it works
 
-`index.html`, `style.css` and `app.js` make the page, and `app.js` builds the cards from `tools.json`. There is nothing to install or build. The page is served from the `gh-pages` branch, which is the only branch. Pins are saved on the phone or computer you use. `sw.js` keeps a copy so the page opens with no internet.
+`index.html`, `style.css` and `app.js` make the page, and `app.js` builds the cards from `tools.json`. There is nothing to install or build. The page is served from the `gh-pages` branch, which is the only branch. Pins and Supabase emails are saved on the phone or computer you use, never in this repo. `sw.js` keeps a copy so the page opens with no internet.

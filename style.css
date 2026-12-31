@@ -75,6 +75,13 @@ dt{color:var(--mut)}
 footer{margin-top:64px!important;padding-top:22px;padding-bottom:calc(40px + env(safe-area-inset-bottom));color:var(--mut);font-size:16px}
 footer a{display:inline-block;padding:6px 0}
 
+dd{min-width:0}
+.mail{display:block;overflow-wrap:anywhere;user-select:all;padding-left:20px}
+.see{border:0;background:none;color:var(--link);text-decoration:underline;text-underline-offset:3px;padding:4px 0;min-height:36px}
+dd .see{display:block;margin-left:20px}
+#mails>p{margin:10px 0}#mails ol{margin:10px 0 14px}#mails textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);border:1px solid #7fb4d0;border-radius:10px;padding:10px 12px;resize:vertical}
+#mails-note:empty{display:none}#mails-note{color:#a12222}#mails .two{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
 dialog{border:0;border-radius:18px;padding:28px;width:min(440px,calc(100vw - 32px));color:var(--ink)}
 dialog::backdrop{background:#0c1a38a6}
 dialog h3{font-weight:600;font-size:18px;margin:18px 0 4px}dialog ol{padding-left:22px}dialog form{margin-top:24px}
