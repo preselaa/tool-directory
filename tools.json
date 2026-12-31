@@ -51,7 +51,7 @@
       "guide": "https://github.com/preselaa/presela-ad-launcher/blob/main/TODO-JAMES.md",
       "guide_name": "To-do list",
       "github_login": "preselaa",
-      "supabase_login": "Not sure. Try PRES first",
+      "supabase_login": "PRES (Gmail)",
       "works_with": ["Facebook", "Shopify", "Google Drive"],
       "next": "Finish the to-do list, then launch 1 real ad."
     },
