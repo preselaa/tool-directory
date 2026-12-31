@@ -1,0 +1,113 @@
+{
+  "logins_page": "https://github.com/preselaa/my-projects/blob/main/ACCOUNTS.md",
+  "logins_help": "\"Which login?\" opens a private list. If GitHub says 404, log in to the preselaa GitHub account first.",
+
+  "tools": [
+    {
+      "name": "Profit Tracker",
+      "icon": "chart",
+      "color": "#0b7a53",
+      "status": "In use",
+      "what": "Shows your real profit after ads, product cost and fees.",
+      "open": "https://ojgldkee.github.io/profit-tracker/",
+      "picture": "img/profit-tracker.webp",
+      "code": "https://github.com/ojgldkee/profit-tracker",
+      "supabase": "https://supabase.com/dashboard/project/mujnjfllyklnuydoiotj",
+      "keys": "https://supabase.com/dashboard/project/mujnjfllyklnuydoiotj/functions/secrets",
+      "github_login": "ojgldkee",
+      "supabase_login": "Avonent login",
+      "works_with": ["Shopify", "Facebook", "TikTok", "Reign", "Disputely"],
+      "next": "Its database is over the free limit. Upgrade it or clean it up."
+    },
+    {
+      "name": "Product Tester",
+      "icon": "check",
+      "color": "#19376a",
+      "status": "Being built",
+      "what": "Paste a supplier link and get a Shopify draft page.",
+      "open": "https://preselaa.github.io/presela-product-tester/",
+      "picture": "img/product-tester.webp",
+      "code": "https://github.com/preselaa/presela-product-tester",
+      "supabase": "https://supabase.com/dashboard/project/dwrytgdxxlnwnkvccphs",
+      "keys": "https://supabase.com/dashboard/project/dwrytgdxxlnwnkvccphs/functions/secrets",
+      "guide": "https://preselaa.github.io/presela-product-tester/#/setup",
+      "guide_name": "Setup guide",
+      "github_login": "preselaa",
+      "supabase_login": "Not known yet",
+      "works_with": ["Shopify", "Claude", "GitHub theme"],
+      "next": "Check the drafts it made. Approve or kill each one."
+    },
+    {
+      "name": "Ad Launcher",
+      "icon": "launch",
+      "color": "#2b50e8",
+      "status": "Being built",
+      "what": "Puts a folder of ads on Facebook. They always start paused.",
+      "open": "https://preselaa.github.io/presela-ad-launcher/",
+      "picture": "img/ad-launcher.webp",
+      "code": "https://github.com/preselaa/presela-ad-launcher",
+      "supabase": "https://supabase.com/dashboard/project/yrpyqzilbxrxibobupqh",
+      "keys": "https://supabase.com/dashboard/project/yrpyqzilbxrxibobupqh/functions/secrets",
+      "guide": "https://github.com/preselaa/presela-ad-launcher/blob/main/TODO-JAMES.md",
+      "guide_name": "To-do list",
+      "github_login": "preselaa",
+      "supabase_login": "Not known yet",
+      "works_with": ["Facebook", "Shopify", "Google Drive"],
+      "next": "Finish the to-do list, then launch 1 real ad."
+    },
+    {
+      "name": "Support AI",
+      "icon": "chat",
+      "color": "#5b3fd6",
+      "status": "Being built",
+      "what": "Reads support emails and writes the replies for you.",
+      "open": "https://preselaa.github.io/email-support-ai/",
+      "picture": "img/support-ai.webp",
+      "code": "https://github.com/preselaa/email-support-ai",
+      "supabase": "https://supabase.com/dashboard/project/hlhnbdgstbrhlhojadsy",
+      "keys": "https://preselaa.github.io/email-support-ai/#connect",
+      "guide": "https://github.com/preselaa/email-support-ai/blob/main/TODO-JAMES.md",
+      "guide_name": "To-do list",
+      "github_login": "preselaa",
+      "supabase_login": "Presela login",
+      "works_with": ["Claude", "Shopify", "Reign", "Email"],
+      "works_with_note": "none added yet",
+      "next": "Make your login, then add your keys. The to-do list shows how."
+    },
+    {
+      "name": "AI Studio",
+      "icon": "play",
+      "color": "#4d6b12",
+      "status": "Paused",
+      "what": "Makes AI videos. VidLab does this job now.",
+      "open": "https://preselaa.github.io/presela-ai-studio/",
+      "picture": "img/ai-studio.webp",
+      "code": "https://github.com/preselaa/presela-ai-studio",
+      "supabase": "https://supabase.com/dashboard/project/ymqlwoacrdrjayotuedj",
+      "keys": "https://supabase.com/dashboard/project/ymqlwoacrdrjayotuedj/functions/secrets",
+      "guide": "https://github.com/preselaa/presela-ai-studio/blob/main/SUPABASE.md",
+      "guide_name": "Setup guide",
+      "github_login": "preselaa",
+      "supabase_login": "Presela login",
+      "works_with": ["Kie.AI"],
+      "next": "Nothing to do. Use VidLab for videos."
+    }
+  ],
+
+  "stores": [
+    { "name": "shop.presela.com", "what": "Main store. The ads go here.", "open": "https://shop.presela.com", "code": "https://github.com/preselaa/presela-theme", "private": true },
+    { "name": "presela.com", "what": "Second store.", "open": "https://presela.com", "code": "https://github.com/preselaa/presela-bank" },
+    { "name": "preseladigital.com", "what": "Digital services site.", "open": "https://preseladigital.com", "code": "https://github.com/preselaa/presela-digital" }
+  ],
+
+  "links": [
+    { "name": "Shopify admin", "open": "https://admin.shopify.com/" },
+    { "name": "Ads Manager", "open": "https://adsmanager.facebook.com/" },
+    { "name": "Reign", "open": "https://app.reign.com/" },
+    { "name": "Klaviyo", "open": "https://www.klaviyo.com/dashboard" },
+    { "name": "Kalodata", "open": "https://www.kalodata.com/" },
+    { "name": "VidLab", "open": "https://vidlab.ai/" },
+    { "name": "GitHub", "open": "https://github.com/preselaa?tab=repositories" },
+    { "name": "Supabase", "open": "https://supabase.com/dashboard" }
+  ]
+}

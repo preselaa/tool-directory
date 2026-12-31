@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tool Directory</title>
+<meta name="description" content="Every Presela tool in one place.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#10224a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Tools">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#tools">Skip to the tools</a>
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <p class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>Presela tools</p>
+      <button type="button" id="phone">Add to my phone</button>
+    </div>
+    <h1>Every tool, one click.</h1>
+    <nav id="dock" aria-label="Open a tool"></nav>
+  </div>
+</header>
+<div class="find">
+  <div class="wrap"><label for="q">Search</label><input id="q" type="search" placeholder="Search a tool, store or account" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+</div>
+<main class="wrap">
+  <p id="note" role="status"></p>
+  <section id="tools" aria-label="Tools" tabindex="-1"></section>
+  <section id="stores-box"><h2>My stores</h2><ul id="stores"></ul></section>
+  <section id="links-box"><h2>Quick links</h2><ul id="links"></ul></section>
+</main>
+<footer class="wrap"><p id="login-help"></p><p>No passwords or keys are kept here. The list of tools lives in <a href="https://github.com/preselaa/tool-directory/blob/gh-pages/tools.json">tools.json</a>. <a href="https://github.com/preselaa/tool-directory#readme">How to add a tool</a></p></footer>
+<dialog id="how" aria-labelledby="how-title">
+  <h2 id="how-title">Add it to your phone</h2>
+  <h3>iPhone</h3>
+  <ol><li>Open this page in Safari.</li><li>Tap the Share button (a square with an arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>
+  <h3>Android</h3>
+  <ol><li>Open this page in Chrome.</li><li>Tap the three dots at the top.</li><li>Tap <b>Add to Home screen</b>, then <b>Install</b>.</li></ol>
+  <form method="dialog"><button class="open">Got it</button></form>
+</dialog>
+</body>
+</html>
